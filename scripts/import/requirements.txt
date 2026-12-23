@@ -1,0 +1,2 @@
+pyarrow>=20
+shapely>=2.1

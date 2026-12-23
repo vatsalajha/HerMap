@@ -1,0 +1,57 @@
+{
+  "name": "hermap",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Find a pad or tampon near you, and tell the next person what you found.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "predev": "node scripts/build-db.ts --if-stale",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-db.ts --if-stale",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "postinstall": "node scripts/prepare-map.mjs",
+    "data:fetch": "node scripts/import/fetch.ts && python3 scripts/import/overture.py",
+    "data:read": "node scripts/import/read.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@libsql/client": "^0.18.0",
+    "lru-cache": "^11.5.4",
+    "lucide-react": "^1.88.0",
+    "maplibre-gl": "^6.21.0",
+    "next": "16.5",
+    "opening_hours": "^3.16.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tz-lookup": "^6.1.25",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63",
+    "@types/node": "^22.20.7",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2"
+  }
+}

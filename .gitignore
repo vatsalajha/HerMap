@@ -1,0 +1,12 @@
+node_modules
+.next
+.data
+.raw
+*.tsbuildinfo
+next-env.d.ts
+test-results
+playwright-report
+.env*
+!.env.example
+.DS_Store
+public/vendor
